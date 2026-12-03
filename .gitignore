@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Xcode / SwiftPM
+.build/
+.swiftpm/xcode/xcuserdata/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# Obsidian (caso a pasta docs/ seja aberta como vault isolado)
+.obsidian/
