@@ -114,6 +114,9 @@ class CameraSessionManager: NSObject, @unchecked Sendable {
                 return false
             }
             session.addInput(input)
+            
+            configuredFPS = configureBestFrameRate(for: device, targetFPS: 60)
+            
         } catch {
             fail(error.localizedDescription)
             return false
@@ -137,6 +140,36 @@ class CameraSessionManager: NSObject, @unchecked Sendable {
         }
 
         return true
+    }
+    
+    private func configureBestFrameRate(for device: AVCaptureDevice, targetFPS: Double = 60) -> Int {
+        var bestFormat: AVCaptureDevice.Format?
+        var bestFPS: Double = 0
+        
+        for format in device.formats {
+            let dimensions = CMVideoFormatDescriptionGetDimensions(format.formatDescription)
+            guard dimensions.width <= 1280, dimensions.height <= 720 else { continue }
+            
+            for range in format.videoSupportedFrameRateRanges {
+                let clampedFPS = min(range.maxFrameRate, targetFPS)
+                if clampedFPS > bestFPS {
+                    bestFormat = format
+                    bestFPS = clampedFPS
+                }
+            }
+        }
+        guard let format = bestFormat, bestFPS > 0 else { return 30 }
+        do {
+            try device.lockForConfiguration()
+            defer { device.unlockForConfiguration() }
+            device.activeFormat = format
+            let duration = CMTime(value: 1, timescale: CMTimeScale(bestFPS))
+            device.activeVideoMinFrameDuration = duration
+            device.activeVideoMaxFrameDuration = duration
+            return Int(bestFPS.rounded())
+        } catch {
+            return 30
+        }
     }
 
     private func fail(_ message: String) {
