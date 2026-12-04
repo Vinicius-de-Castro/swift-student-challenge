@@ -13,3 +13,4 @@ Um sintetizador lúdico e expressivo controlado por gestos das mãos em tempo re
 - [03 — Devlog & Decisões](docs/03-devlog.md): Registro cronológico de experimentos, aprendizados e decisões de produto/engenharia.
 - [04 — Testes com Usuários](docs/04-testes-usuarios.md): Notas de validação prática com pessoas sem formação musical.
 - [05 — Arquitetura do Sistema](docs/05-arquitetura.md): Estrutura modular, concorrência em tempo real, mapeamento ergonômico de gestos, motor de síntese e alinhamento com o MVP.
+- [06 — Checklist do MVP](docs/06-checklist-mvp.md): Lista operacional das Ondas 1 a 3 para acompanhar a entrega do MVP (15–16/12).
