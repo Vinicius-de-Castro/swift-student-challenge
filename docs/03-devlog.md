@@ -26,3 +26,11 @@
   - **Estabilidade:** *debounce* de ~90 ms para acordes, *grace period* de ~150 ms contra oclusão, suavização EMA independente de FPS (`dt`) e *real-time safety* no `AVAudioSourceNode` (sem locks/alocações).
   - **Pós-MVP (Modo Livre):** qualidade do acorde via **inclinação assimétrica da mão de ajuste** (reta = Maior; inclinada p/ dentro = Menor; inclinada acentuada p/ fora + debounce maior = Diminuto, evitando disparos acidentais).
 - **Próximo passo:** Aprofundar o entendimento do motor DSP (`AVAudioSourceNode`), concorrência/*ring buffer* e iniciar a **Onda 1**.
+
+## 03–04/12/2026 — Início da Onda 1: Projeto Xcode e Captura de Câmera
+
+- **Contexto:** Criação do projeto Xcode (`SwiftStudentSynth`, nome temporário) e implementação da camada inicial de captura de vídeo em tempo real.
+- **Implementado:**
+  - **`CameraSessionManager` (`Capture/`):** gerenciamento de autorização de câmera, sessão `AVCaptureSession` em `720p` (`32BGRA`), descarte de frames atrasados (`alwaysDiscardsLateVideoFrames = true`), saída espelhada, seleção de dispositivo compatível com macOS/iOS e callback `onFrame` para o futuro pipeline de `Vision`.
+  - **`CameraPreviewView` e `Preview` (`UI/`):** preview espelhado via `AVCaptureVideoPreviewLayer` (`NSViewRepresentable`) integrado ao `ContentView`.
+- **Próximo passo:** Implementar `HandGestureTracker` (`Vision` 2D com os 21 landmarks) e iniciar o motor de síntese (`PolySynthEngine` + `HarmonicField`).

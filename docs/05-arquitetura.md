@@ -30,7 +30,8 @@
 └── UI/
     ├── SynthViewModel.swift            # @Observable coordenando gestos -> áudio -> UI
     ├── MainSynthView.swift             # Câmera sutil + esqueleto + forma de onda + HUD do acorde
-    └── ControlBarView.swift            # Seletor de presets, mistura de formas de onda e troca de mão
+    ├── SynthLabView.swift              # Painel/tela do synth: mixer de 4 formas de onda, presets e ajustes manuais
+    └── ControlBarView.swift            # Seletor rápido de presets, acesso ao SynthLab e troca de mão
 ```
 
 ---
@@ -116,6 +117,6 @@ flowchart LR
 | :--- | :--- | :--- |
 | **MVP (2 semanas)** | **Onda 1** | `CameraSessionManager`, `HandGestureTracker` (base Vision), `PolySynthEngine`, `HarmonicField` (presets) |
 | **MVP (2 semanas)** | **Onda 2** | `HandGestureTracker` (7 acordes + brilho/volume), `HarmonicField` (C Major), filtro no `PolySynthEngine`, guia visual no `MainSynthView` |
-| **MVP (2 semanas)** | **Onda 3** | Ring buffer no `PolySynthEngine`, visualização ao vivo (forma de onda + esqueleto) no `MainSynthView`, mistura de formas de onda no `ControlBarView` |
+| **MVP (2 semanas)** | **Onda 3** | Ring buffer no `PolySynthEngine`, visualização ao vivo (forma de onda + esqueleto) no `MainSynthView`, mixer de formas de onda e ajustes no `SynthLabView` / `ControlBarView` |
 | **Incremento 1** | **Ondas 4–5** | Modo acessível 1 mão, Modo cromático livre (12 combinações), Escolha de tonalidade, Filtro/expressão avançada, Ambiência (`Reverb`/`Delay`) |
 | **Incremento 2** | **Ondas 6–7** | Qualidade de acorde por gesto, Envelope visual (ADSR), Presets rápidos salvos, Sustentar acorde (*Hold*) |
